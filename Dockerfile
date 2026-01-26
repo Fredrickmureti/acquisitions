@@ -30,4 +30,4 @@ COPY package*.json ./
 COPY --from=dependencies /prod_node_modules ./node_modules
 COPY . .
 EXPOSE 3000
-CMD ["node", "src/index.js"]
+CMD ["npm", "start"]

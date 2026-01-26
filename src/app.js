@@ -4,13 +4,15 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import cookieParser from 'cookie-parser'; 
 import router from '#routes/auth.routes.js';
-import { timestamp } from 'drizzle-orm/gel-core';
-import { uptime } from 'process';
+import { securityMiddleware } from './middleware/security.middleware.js';
+
+
 const app = express();
 
+app.use(securityMiddleware);
 app.use(helmet());
 app.use(express.json());
-app.use(urlencoded({ extended: true })); // Allows to parse URL-emncoded bodies
+app.use(urlencoded({ extended: true })); // Allows to parse URL-encoded bodies
 app.use(cookieParser());
 
 // HTTP request logger middleware

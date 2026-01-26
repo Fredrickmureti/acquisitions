@@ -4,9 +4,9 @@ import { neon } from '@neondatabase/serverless';
 import {drizzle} from 'drizzle-orm/neon-http';
 
 // Create SQL client
-const sql = neon(process.env.DATABASE_URL);
+const client = neon(process.env.DATABASE_URL);
 
 //  create sql database instance
-const db = drizzle(sql);
+const db = drizzle(client);
 
-export {db, sql};
+export default db;
